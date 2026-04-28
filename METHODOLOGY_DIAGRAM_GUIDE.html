@@ -1,0 +1,816 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Methodology Diagram Guide - NLP Project</title>
+    <script src="https://cdn.jsdelivr.net/npm/mermaid/dist/mermaid.min.js"></script>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background-color: #f8f9fa;
+        }
+
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        .banner {
+            background: linear-gradient(135deg, #563d7c 0%, #0056b3 100%);
+            color: white;
+            padding: 40px 30px;
+            border-radius: 8px;
+            margin-bottom: 30px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+            text-align: center;
+        }
+
+        .banner h1 {
+            font-size: 32px;
+            margin-bottom: 10px;
+            font-weight: 600;
+        }
+
+        .banner p {
+            font-size: 16px;
+            opacity: 0.95;
+        }
+
+        .card {
+            background: white;
+            border: 1px solid #dee2e6;
+            border-radius: 8px;
+            padding: 25px;
+            margin-bottom: 25px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+        }
+
+        .card h2 {
+            color: #563d7c;
+            border-bottom: 2px solid #e9ecef;
+            padding-bottom: 10px;
+            margin-bottom: 20px;
+            font-size: 24px;
+            margin-top: 0;
+        }
+
+        .card h3 {
+            color: #0056b3;
+            margin-top: 20px;
+            margin-bottom: 15px;
+            font-size: 16px;
+        }
+
+        .card h4 {
+            color: #0056b3;
+            margin-top: 15px;
+            margin-bottom: 10px;
+            font-size: 14px;
+        }
+
+        .alert {
+            border-radius: 4px;
+            padding: 15px;
+            margin-bottom: 20px;
+            border-left: 4px solid;
+        }
+
+        .alert-info {
+            background-color: #f0f4ff;
+            border-left-color: #0056b3;
+            color: #0056b3;
+        }
+
+        .alert-success {
+            background-color: #d4edda;
+            border-left-color: #28a745;
+            color: #155724;
+        }
+
+        .example-box {
+            background-color: #f8f9fa;
+            border: 1px solid #dee2e6;
+            border-radius: 6px;
+            padding: 15px;
+            margin: 15px 0;
+            font-size: 13px;
+        }
+
+        .success-example {
+            background-color: #d4edda;
+            border-left: 4px solid #28a745;
+            padding: 15px;
+            margin: 10px 0;
+            border-radius: 4px;
+        }
+
+        .problem-example {
+            background-color: #f8d7da;
+            border-left: 4px solid #dc3545;
+            padding: 15px;
+            margin: 10px 0;
+            border-radius: 4px;
+        }
+
+        .mermaid-container {
+            background-color: white;
+            border: 1px solid #dee2e6;
+            border-radius: 8px;
+            padding: 20px;
+            margin: 20px 0;
+            overflow-x: auto;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+        }
+
+        .mermaid {
+            display: flex;
+            justify-content: center;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 15px 0;
+            font-size: 13px;
+        }
+
+        table th,
+        table td {
+            padding: 10px;
+            border: 1px solid #dee2e6;
+            text-align: left;
+        }
+
+        table th {
+            background-color: #563d7c;
+            color: white;
+            font-weight: 600;
+        }
+
+        table tr:nth-child(even) {
+            background-color: #f8f9fa;
+        }
+
+        ul, ol {
+            margin-left: 20px;
+            margin-bottom: 15px;
+        }
+
+        li {
+            margin-bottom: 8px;
+        }
+
+        strong {
+            color: #333;
+        }
+
+        em {
+            color: #555;
+            font-style: italic;
+        }
+
+        .tool-card {
+            background-color: #f0f4ff;
+            border: 1px solid #0056b3;
+            border-radius: 6px;
+            padding: 15px;
+            margin: 10px 0;
+        }
+
+        .tool-card h5 {
+            color: #0056b3;
+            margin-bottom: 8px;
+            font-size: 14px;
+            margin-top: 0;
+        }
+
+        .tool-card p {
+            font-size: 13px;
+            margin-bottom: 5px;
+        }
+
+        .divider {
+            border-top: 2px solid #e9ecef;
+            margin: 30px 0;
+        }
+
+        .checklist {
+            list-style: none;
+            padding-left: 0;
+        }
+
+        .checklist li {
+            padding: 10px 0 10px 35px;
+            position: relative;
+            border-bottom: 1px solid #f0f4ff;
+        }
+
+        .checklist li:before {
+            content: "☐";
+            position: absolute;
+            left: 0;
+            color: #0056b3;
+            font-size: 16px;
+        }
+
+        .section-number {
+            font-size: 24px;
+            margin-right: 10px;
+        }
+
+        code {
+            background-color: #f0f0f0;
+            padding: 2px 6px;
+            border-radius: 3px;
+            font-family: 'Courier New', monospace;
+        }
+
+        pre {
+            background-color: #2d2d2d;
+            color: #f8f8f2;
+            padding: 15px;
+            border-radius: 6px;
+            overflow-x: auto;
+            margin: 10px 0;
+            font-size: 12px;
+        }
+
+        pre code {
+            background-color: transparent;
+            padding: 0;
+            color: #f8f8f2;
+        }
+
+        a {
+            color: #0056b3;
+            text-decoration: none;
+        }
+
+        a:hover {
+            text-decoration: underline;
+        }
+
+        @media (max-width: 768px) {
+            .container {
+                padding: 10px;
+            }
+
+            .banner h1 {
+                font-size: 24px;
+            }
+
+            .card {
+                padding: 15px;
+            }
+
+            table {
+                font-size: 12px;
+            }
+
+            table th, table td {
+                padding: 8px;
+            }
+        }
+    </style>
+    <script>
+        mermaid.initialize({ startOnLoad: true, theme: 'default', securityLevel: 'loose' });
+    </script>
+</head>
+<body>
+    <div class="container">
+
+        <!-- Banner -->
+        <div class="banner">
+            <h1>📊 Methodology Diagram Guide</h1>
+            <p>Create Professional Visual Representations of Your NLP Methodology</p>
+        </div>
+
+        <!-- Overview -->
+        <div class="card">
+            <h2>🎯 What is a Methodology Diagram?</h2>
+
+            <p>A <strong>methodology diagram</strong> visually represents the flow of your research process. It shows:</p>
+            <ul>
+                <li><strong>Input:</strong> Where data enters the system</li>
+                <li><strong>Processing steps:</strong> Data transformation, model components, algorithms</li>
+                <li><strong>Outputs:</strong> Results or predictions</li>
+                <li><strong>Dependencies:</strong> How components interact and data flows between them</li>
+            </ul>
+
+            <div class="alert alert-info">
+                <strong>Why It Matters:</strong> A good diagram reduces 500 words of description to a single visual. Reviewers can instantly understand your approach, verify completeness, and spot design flaws.
+            </div>
+
+            <h3>Key Purposes:</h3>
+            <ul>
+                <li>Provides readers a <strong>high-level overview</strong> of your methodology at a glance</li>
+                <li>Complements textual description (not replaces it)</li>
+                <li>Demonstrates <strong>system architecture and data flow</strong></li>
+                <li>Shows <strong>which components are pre-trained</strong> vs. <strong>newly trained</strong></li>
+                <li>Clarifies <strong>decision points</strong> (if confidence > X, do Y)</li>
+                <li>Makes your work <strong>reproducible</strong> and verifiable</li>
+            </ul>
+        </div>
+
+        <!-- Section 1: Types of Diagrams -->
+        <div class="card">
+            <h2><span class="section-number">1️⃣</span> Types of Methodology Diagrams</h2>
+
+            <h3>Type 1: Data Flow Diagram</h3>
+            <div class="example-box">
+                <strong>Best for:</strong> Showing how data moves through each step
+                <br><br>
+                <strong>Components:</strong>
+                <ul style="margin: 10px 0 0 20px;">
+                    <li>Rectangles/boxes = data or processes</li>
+                    <li>Arrows = data flow direction</li>
+                    <li>Labels on arrows = what data flows</li>
+                </ul>
+                <br>
+                <strong>Good when:</strong> You have multiple parallel processes, decision points, or feedback loops
+            </div>
+
+            <h3>Type 2: System Architecture Diagram</h3>
+            <div class="example-box">
+                <strong>Best for:</strong> Showing components and their relationships
+                <br><br>
+                <strong>Components:</strong>
+                <ul style="margin: 10px 0 0 20px;">
+                    <li>Boxes with labels = modules/components</li>
+                    <li>Connections = interactions</li>
+                    <li>Layers = hierarchy (input → processing → output)</li>
+                </ul>
+                <br>
+                <strong>Good when:</strong> You have distinct layers (embedding layer, model layer, output layer) or modular components
+            </div>
+
+            <h3>Type 3: Pipeline Diagram</h3>
+            <div class="example-box">
+                <strong>Best for:</strong> Sequential, linear processes (most NLP projects)
+                <br><br>
+                <strong>Components:</strong>
+                <ul style="margin: 10px 0 0 20px;">
+                    <li>Boxes in sequence left-to-right or top-to-bottom</li>
+                    <li>Arrows connecting each step</li>
+                    <li>Clear input → intermediate steps → output</li>
+                </ul>
+                <br>
+                <strong>Good when:</strong> Your methodology is straightforward: "preprocess → feature extraction → model → evaluation"
+            </div>
+
+            <h3>Type 4: Block Diagram (for Neural Networks)</h3>
+            <div class="example-box">
+                <strong>Best for:</strong> Showing neural network architecture layers
+                <br><br>
+                <strong>Components:</strong>
+                <ul style="margin: 10px 0 0 20px;">
+                    <li>Stacked boxes = layers (input, embedding, hidden, output)</li>
+                    <li>Dimensionality labels (768, 256, 10, etc.)</li>
+                    <li>Activation functions noted (ReLU, softmax, etc.)</li>
+                </ul>
+                <br>
+                <strong>Good when:</strong> You're using deep learning and want to show the exact layer structure
+            </div>
+        </div>
+
+        <!-- Section 2: Classical Methodology Example -->
+        <div class="card">
+            <h2><span class="section-number">2️⃣</span> Example: Classical NLP (Naive Bayes / SVM)</h2>
+
+            <h3>Project: Intent Classification with SVM</h3>
+
+            <p><strong>Textual Description:</strong> Users submit customer service queries → Text preprocessing (tokenization, stop word removal) → TF-IDF feature extraction → SVM classification into 5 intent categories → Output intent prediction with confidence score</p>
+
+            <h3>Visual Pipeline Diagram</h3>
+
+            <div class="mermaid-container">
+                <div class="mermaid">
+graph TD
+    A["Raw Customer Queries<br/>(text input)"] --> B["Text Preprocessing<br/>• Lowercase<br/>• Tokenization NLTK<br/>• Remove stop words<br/>• Lemmatization"]
+    B --> C["Feature Extraction TF-IDF<br/>• Max features: 5,000<br/>• Min doc frequency: 2<br/>• N-grams: (1,2)<br/>Output: 5,000-dim vector"]
+    C --> D["SVM Classifier<br/>• Kernel: linear<br/>• C: 1.0<br/>• Classes: 5 intents<br/>Output: 5-class prediction"]
+    D --> E["Intent Prediction<br/>+ Confidence Score<br/>Billing: 0.94"]
+
+    style A fill:#c8e6c9
+    style B fill:#b3e5fc
+    style C fill:#ffe0b2
+    style D fill:#ffe0b2
+    style E fill:#ffd700
+                </div>
+            </div>
+
+            <h3>Enhanced Version with Decision Points</h3>
+
+            <div class="mermaid-container">
+                <div class="mermaid">
+graph TD
+    A["Raw Query<br/>user input"] --> B["Preprocessing<br/>Remove special chars<br/>lowercase"]
+    B --> C["Extract TF-IDF Features<br/>→ 5,000-dim vector"]
+    C --> D["SVM Prediction<br/>+ Confidence Score"]
+    D --> E{confidence > 0.8?}
+    E -->|YES| F["Auto-Respond<br/>to User"]
+    E -->|NO| G["Flag for Human<br/>Agent Review"]
+
+    style A fill:#c8e6c9
+    style B fill:#b3e5fc
+    style C fill:#ffe0b2
+    style D fill:#ffe0b2
+    style E fill:#ffcdd2
+    style F fill:#c8e6c9
+    style G fill:#ffcdd2
+                </div>
+            </div>
+
+            <h3>Key Design Elements:</h3>
+            <ul>
+                <li><strong>Clear input/output:</strong> Raw query → Prediction with confidence</li>
+                <li><strong>Sequential flow:</strong> Each preprocessing step feeds into the next</li>
+                <li><strong>Labeled arrows:</strong> Indicate what data flows (5,000-dim vector)</li>
+                <li><strong>Algorithm names:</strong> "SVM Classifier" (not just "model")</li>
+                <li><strong>Decision logic:</strong> Shows how confidence score determines action</li>
+                <li><strong>Hyperparameter visibility:</strong> C=1.0, kernel=linear noted</li>
+            </ul>
+        </div>
+
+        <!-- Section 3: Neural Network Example -->
+        <div class="card">
+            <h2><span class="section-number">3️⃣</span> Example: Neural Network (BERT Fine-Tuning)</h2>
+
+            <h3>Project: Sentiment Analysis with Fine-Tuned BERT</h3>
+
+            <h3>Layer-by-Layer Block Diagram</h3>
+
+            <div class="mermaid-container">
+                <div class="mermaid">
+graph TD
+    A["INPUT TEXT<br/>Great product!"] --> B["Tokenization<br/>BERT Tokenizer<br/>CLS text SEP<br/>Max len: 128"]
+    B --> C["Token Embedding<br/>+ Position Embed<br/>+ Segment Embed<br/>→ 768 dimensions"]
+    C --> D["BERT Encoder<br/>12 layers<br/>12 attention heads<br/>768 hidden units<br/>Pre-trained, fine-tuned"]
+    D --> E["CLS Token Extraction<br/>document representation<br/>→ 768 dimensions"]
+    E --> F["Dropout Layer<br/>p = 0.3 regularization<br/>→ 768 dimensions"]
+    F --> G["Dense Hidden Layer<br/>ReLU activation<br/>Input: 768 → Output: 256"]
+    G --> H["Dropout Layer<br/>p = 0.1<br/>→ 256 dimensions"]
+    H --> I["Output Layer<br/>Softmax<br/>Input: 256 → Output: 2<br/>Classes: Positive, Negative"]
+    I --> J["Prediction Output<br/>Positive: 0.89<br/>Negative: 0.11"]
+
+    style A fill:#c8e6c9
+    style B fill:#b3e5fc
+    style C fill:#b3e5fc
+    style D fill:#ffe0b2
+    style E fill:#ffe0b2
+    style F fill:#ffe0b2
+    style G fill:#ffe0b2
+    style H fill:#ffe0b2
+    style I fill:#ffe0b2
+    style J fill:#ffd700
+                </div>
+            </div>
+
+            <h3>Key Design Elements:</h3>
+            <ul>
+                <li><strong>Layer-by-layer clarity:</strong> Each transformation is visible</li>
+                <li><strong>Dimensionality tracking:</strong> Shows how data shape changes (768 → 256 → 2)</li>
+                <li><strong>Pre-trained vs. trained:</strong> Mark which layers are fine-tuned</li>
+                <li><strong>Activation functions:</strong> ReLU, Softmax clearly labeled</li>
+                <li><strong>Regularization:</strong> Dropout rates visible (0.3, 0.1)</li>
+                <li><strong>Input/Output clarity:</strong> Text in → probabilities out</li>
+            </ul>
+        </div>
+
+        <!-- Section 4: LSTM Example -->
+        <div class="card">
+            <h2><span class="section-number">4️⃣</span> Example: Sequence Model (LSTM for Text Classification)</h2>
+
+            <h3>Project: Spam Detection with Bidirectional LSTM</h3>
+
+            <div class="mermaid-container">
+                <div class="mermaid">
+graph TD
+    A["INPUT TEXT<br/>Free money now!!!"] --> B["Tokenization<br/>word_1, word_2, ...<br/>Max length: 50"]
+    B --> C["Embedding Layer<br/>GloVe 300-dim<br/>Vocab: 8,432 words<br/>Output: batch, 50, 300"]
+    C --> D["Forward LSTM<br/>256 hidden units"]
+    C --> E["Backward LSTM<br/>256 hidden units"]
+    D --> F["Concatenate<br/>256 forward + 256 backward<br/>→ batch, 50, 512"]
+    E --> F
+    F --> G["Global Average Pooling<br/>Over sequence dimension<br/>Output: 512-dim vector"]
+    G --> H["Dense ReLU<br/>512 → 128"]
+    H --> I["Dropout<br/>p=0.3<br/>→ 128 dimensions"]
+    I --> J["Dense ReLU<br/>128 → 64"]
+    J --> K["Dropout<br/>p=0.2<br/>→ 64 dimensions"]
+    K --> L["Output Layer Softmax<br/>64 → 2 classes<br/>Spam, Not-Spam"]
+    L --> M["Classification Output<br/>Spam: 0.92<br/>Not-Spam: 0.08"]
+
+    style A fill:#c8e6c9
+    style B fill:#b3e5fc
+    style C fill:#b3e5fc
+    style D fill:#ffe0b2
+    style E fill:#ffe0b2
+    style F fill:#ffe0b2
+    style G fill:#ffe0b2
+    style H fill:#ffe0b2
+    style I fill:#ffe0b2
+    style J fill:#ffe0b2
+    style K fill:#ffe0b2
+    style L fill:#ffe0b2
+    style M fill:#ffd700
+                </div>
+            </div>
+        </div>
+
+        <!-- Section 5: Tools -->
+        <div class="card">
+            <h2><span class="section-number">5️⃣</span> Tools to Create Your Diagram</h2>
+
+            <h3>Free/Low-Cost Options:</h3>
+
+            <div class="tool-card">
+                <h5>🎨 draw.io (Free, Web-based)</h5>
+                <p><strong>Website:</strong> app.diagrams.net</p>
+                <p><strong>Pros:</strong> Free, no signup required, supports shapes/connectors, export as PNG/SVG/PDF</p>
+                <p><strong>Best for:</strong> Pipeline diagrams, flowcharts, system architecture</p>
+                <p><strong>How to use:</strong> Drag shapes (boxes, arrows, text), customize colors and sizing, export at high resolution (300+ DPI for print)</p>
+            </div>
+
+            <div class="tool-card">
+                <h5>📊 Lucidchart (Free Trial / Freemium)</h5>
+                <p><strong>Website:</strong> lucidchart.com</p>
+                <p><strong>Pros:</strong> Professional templates, collaborative, exports vector format, works in Google Docs</p>
+                <p><strong>Best for:</strong> Complex diagrams, professional presentation</p>
+                <p><strong>Cost:</strong> Free tier limited to 3 diagrams; full version ~$5-10/month</p>
+            </div>
+
+            <div class="tool-card">
+                <h5>🖼️ Miro (Free Plan Available)</h5>
+                <p><strong>Website:</strong> miro.com</p>
+                <p><strong>Pros:</strong> Collaborative whiteboarding, templates, real-time team editing</p>
+                <p><strong>Best for:</strong> Team projects, brainstorming, complex system diagrams</p>
+                <p><strong>Cost:</strong> Free plan available (1 board); paid plans ~$10/month+</p>
+            </div>
+
+            <div class="tool-card">
+                <h5>🔧 Mermaid (FREE, Text-based)</h5>
+                <p><strong>Website:</strong> mermaid.js.org</p>
+                <p><strong>Pros:</strong> Free, version-controllable, native GitHub support, no software needed</p>
+                <p><strong>Best for:</strong> Technical diagrams, reproducibility-focused projects, open source</p>
+                <p><strong>Usage:</strong> Write in text format, renders automatically in markdown files</p>
+            </div>
+
+            <h3>Recommended Workflow:</h3>
+            <ol>
+                <li>Sketch your diagram on paper or whiteboard first</li>
+                <li>Use <strong>draw.io</strong> or <strong>Lucidchart</strong> to create digital version</li>
+                <li>Export as <strong>PNG (300 DPI)</strong> or <strong>PDF</strong> for inclusion in paper</li>
+                <li>Embed in Google Docs or Word with a figure caption</li>
+                <li>Reference in Methodology text: "Figure 1 illustrates the data flow..."</li>
+            </ol>
+        </div>
+
+        <!-- Section 6: Design Best Practices -->
+        <div class="card">
+            <h2><span class="section-number">6️⃣</span> Design Best Practices for Methodology Diagrams</h2>
+
+            <h3>✅ DO's:</h3>
+            <ul>
+                <li><strong>Use consistent colors:</strong> Same color for same types of components (e.g., all preprocessing steps in blue)</li>
+                <li><strong>Label everything:</strong> Every box and arrow should have a label</li>
+                <li><strong>Show dimensions:</strong> For neural networks, include vector sizes (768-dim, 256-dim)</li>
+                <li><strong>Indicate data flow direction:</strong> Clear arrows showing how data moves through the system</li>
+                <li><strong>Distinguish components:</strong> Use different shapes for different types (rectangles for data/processes, diamonds for decisions, circles for input/output)</li>
+                <li><strong>Keep it clean:</strong> Avoid clutter; use white space effectively</li>
+                <li><strong>Include legend if needed:</strong> Explain symbols or color coding</li>
+                <li><strong>Make it readable:</strong> Use 12-14pt font minimum; test print/PDF quality</li>
+                <li><strong>Test at publication size:</strong> Ensure it's readable when printed or on screen at actual size</li>
+            </ul>
+
+            <h3>❌ DON'Ts:</h3>
+            <ul>
+                <li><strong>Don't use code:</strong> This is a visual, not an implementation</li>
+                <li><strong>Don't include irrelevant details:</strong> Focus on the methodology, not unrelated components</li>
+                <li><strong>Don't use ambiguous labels:</strong> "Model" is vague; "SVM Classifier with linear kernel" is clear</li>
+                <li><strong>Don't make it too complex:</strong> If you need more than 10-15 boxes, consider splitting into multiple diagrams</li>
+                <li><strong>Don't forget captions:</strong> Every diagram needs a descriptive caption in IEEE format</li>
+                <li><strong>Don't use low-resolution images:</strong> Bitmap exports (<72 DPI) blur when printed</li>
+                <li><strong>Don't use default flowchart colors:</strong> Bright neons look unprofessional; stick to neutral tones or controlled color schemes</li>
+            </ul>
+
+            <h3>Color Scheme Recommendations:</h3>
+            <table>
+                <tr>
+                    <th>Component Type</th>
+                    <th>Recommended Color</th>
+                    <th>Reasoning</th>
+                </tr>
+                <tr>
+                    <td><strong>Input Data</strong></td>
+                    <td>Light Green (#c8e6c9)</td>
+                    <td>Signals "start" or "source"</td>
+                </tr>
+                <tr>
+                    <td><strong>Preprocessing / Cleaning</strong></td>
+                    <td>Light Blue (#b3e5fc)</td>
+                    <td>Data transformation</td>
+                </tr>
+                <tr>
+                    <td><strong>Model / Algorithm</strong></td>
+                    <td>Light Orange (#ffe0b2)</td>
+                    <td>Core processing</td>
+                </tr>
+                <tr>
+                    <td><strong>Output / Results</strong></td>
+                    <td>Light Gray (#e0e0e0) or Gold (#ffd700)</td>
+                    <td>End result / goal</td>
+                </tr>
+                <tr>
+                    <td><strong>Decision Point</strong></td>
+                    <td>Light Red (#ffcdd2)</td>
+                    <td>Branching logic</td>
+                </tr>
+            </table>
+        </div>
+
+        <!-- Section 7: Figure Captions -->
+        <div class="card">
+            <h2><span class="section-number">7️⃣</span> Figure Captions in IEEE Format</h2>
+
+            <p>Each diagram needs a <strong>professional caption</strong> that explains what the reader is seeing.</p>
+
+            <h3>IEEE Figure Caption Format:</h3>
+            <div class="example-box">
+                <strong>Figure #.</strong> [Brief title: describes what the diagram shows]. [Longer description: what does each component represent, what data flows where, any decision logic]. [Optional: where pre-trained vs. trained components are noted].
+            </div>
+
+            <h3>Examples:</h3>
+
+            <div class="success-example">
+                <strong>✅ Good (Classical):</strong><br><br>
+                <strong>Figure 1.</strong> Classical NLP pipeline for intent classification. Raw customer queries undergo preprocessing (tokenization, stop-word removal) to produce cleaned text. Features are extracted using TF-IDF with a maximum of 5,000 dimensions. The extracted feature vectors are fed into an SVM classifier (linear kernel, C=1.0) trained on 10,989 samples. The model outputs a predicted intent class and confidence score. If confidence exceeds 0.8, responses are automated; otherwise, queries are escalated to human agents.
+            </div>
+
+            <div class="success-example">
+                <strong>✅ Good (Neural):</strong><br><br>
+                <strong>Figure 2.</strong> Fine-tuned BERT architecture for sentiment classification. Input text is tokenized and padded to 128 tokens. The BERT encoder (12 pre-trained and fine-tuned transformer layers with 768 hidden units) produces contextualized embeddings. The [CLS] token representation (768 dimensions) is extracted and passed through a classification head consisting of dense layers with ReLU activation, dropout regularization, and a final softmax layer predicting binary sentiment (positive/negative).
+            </div>
+
+            <div class="problem-example">
+                <strong>❌ Poor:</strong><br><br>
+                <strong>Figure 1.</strong> Our model.
+                <br><br>
+                <em>Why poor: Too vague. Reader can't understand what's happening without reading entire methodology section.</em>
+            </div>
+        </div>
+
+        <!-- Section 8: Integration into Paper -->
+        <div class="card">
+            <h2><span class="section-number">8️⃣</span> Placing Diagrams in Your Methodology Section</h2>
+
+            <h3>Recommended Placement:</h3>
+            <ol>
+                <li><strong>After textual description:</strong> Write out the methodology in text, then place diagram after as visual summary</li>
+                <li><strong>Page layout:</strong> Full-width diagram on its own page (or lower half of page) with caption below</li>
+                <li><strong>Reference it:</strong> In text, write: "As illustrated in Figure 1, the pipeline consists of..." or "Figure 1 shows the system architecture..."</li>
+            </ol>
+
+            <h3>Example Methodology Section Structure:</h3>
+            <pre><code>3. Research Methodology
+
+3.1 Data Collection & Preprocessing
+[Text describing data source, size, split strategy—3-4 paragraphs]
+
+3.2 Model Architecture & Training
+[Text describing algorithm choice, hyperparameters—2-3 paragraphs]
+
+3.3 Evaluation Strategy
+[Text describing metrics and baselines—2 paragraphs]
+
+[INSERT FIGURE 1 HERE: System Architecture Diagram with caption]
+
+3.4 Implementation Details
+[Additional technical details if needed]</code></pre>
+
+            <h3>Sizing for Papers:</h3>
+            <ul>
+                <li><strong>Width:</strong> Full page width (minus margins): ~6.5 inches (16.5 cm)</li>
+                <li><strong>Height:</strong> 3-5 inches (fits on one page)</li>
+                <li><strong>Resolution:</strong> 300 DPI minimum for printing</li>
+                <li><strong>Format:</strong> PNG, PDF, or SVG (avoid JPG for technical diagrams)</li>
+                <li><strong>Font size:</strong> 11-12pt in diagram (match paper body text)</li>
+            </ul>
+
+            <h3>In Google Docs / Word:</h3>
+            <ol>
+                <li>Export diagram as PNG (300 DPI) or PDF</li>
+                <li>In your document, go to <strong>Insert → Image</strong></li>
+                <li>Upload the image, size to fit page width</li>
+                <li>Right-click → <strong>Add caption</strong></li>
+                <li>Type caption in IEEE format (see Section 7)</li>
+                <li>In text, reference: "Figure 1 illustrates..."</li>
+            </ol>
+        </div>
+
+        <!-- Section 9: Common Mistakes -->
+        <div class="card">
+            <h2><span class="section-number">9️⃣</span> Common Diagram Mistakes (& How to Fix Them)</h2>
+
+            <h3>Mistake 1: Too Detailed (Looks Like Code)</h3>
+            <div class="problem-example">
+                ❌ <strong>Bad:</strong> Diagram shows every Python function call, variable name, and loop iteration
+            </div>
+            <div class="success-example">
+                ✅ <strong>Fix:</strong> Show high-level steps only (Tokenization → Feature Extraction → Classification). Save implementation details for methodology text.
+            </div>
+
+            <h3>Mistake 2: Vague Component Labels</h3>
+            <div class="problem-example">
+                ❌ <strong>Bad:</strong> Box labeled "Model" or "Processing"
+            </div>
+            <div class="success-example">
+                ✅ <strong>Fix:</strong> "SVM Classifier (linear kernel, C=1.0)" or "BERT Encoder (12 layers, 768 hidden units)"
+            </div>
+
+            <h3>Mistake 3: Missing Data Dimensions</h3>
+            <div class="problem-example">
+                ❌ <strong>Bad:</strong> Arrow shows "embeddings" but no size
+            </div>
+            <div class="success-example">
+                ✅ <strong>Fix:</strong> "768-dim BERT embeddings" or "5,000-dim TF-IDF features"
+            </div>
+
+            <h3>Mistake 4: Unclear Data Flow</h3>
+            <div class="problem-example">
+                ❌ <strong>Bad:</strong> Arrows pointing in confusing directions; unclear which data flows where
+            </div>
+            <div class="success-example">
+                ✅ <strong>Fix:</strong> Use clear left-to-right or top-to-bottom flow. Label arrows with what data flows. Use consistent arrow styles.
+            </div>
+
+            <h3>Mistake 5: No Training vs. Inference Distinction</h3>
+            <div class="problem-example">
+                ❌ <strong>Bad:</strong> Diagram doesn't show which parts are only used during training
+            </div>
+            <div class="success-example">
+                ✅ <strong>Fix:</strong> Use different colors or notation for training-only components. Example: "Dropout (p=0.3) [training only]" or shade training-only boxes differently.
+            </div>
+
+            <h3>Mistake 6: Low Resolution</h3>
+            <div class="problem-example">
+                ❌ <strong>Bad:</strong> PNG exported at 72 DPI; looks pixelated and blurry in PDF
+            </div>
+            <div class="success-example">
+                ✅ <strong>Fix:</strong> Export at 300+ DPI or use vector format (PDF, SVG). Test by printing or viewing at 100% zoom.
+            </div>
+
+            <h3>Mistake 7: No Caption</h3>
+            <div class="problem-example">
+                ❌ <strong>Bad:</strong> Diagram appears with no explanatory text
+            </div>
+            <div class="success-example">
+                ✅ <strong>Fix:</strong> Always include IEEE-format caption explaining what diagram shows, key components, and data flow.
+            </div>
+        </div>
+
+        <!-- Section 10: Checklist -->
+        <div class="card">
+            <h2>✅ Diagram Checklist Before Submission</h2>
+
+            <ul class="checklist">
+                <li><strong>Clarity:</strong> Can a reader understand the diagram without reading the entire methodology?</li>
+                <li><strong>Completeness:</strong> Does the diagram show all major steps (input → processing → output)?</li>
+                <li><strong>Labels:</strong> Is every box and arrow labeled clearly?</li>
+                <li><strong>Dimensions:</strong> For neural networks, are all layer dimensions shown (768, 256, 10, etc.)?</li>
+                <li><strong>Data Flow:</strong> Is data flow direction clear (left-to-right, top-to-bottom)?</li>
+                <li><strong>Consistency:</strong> Are colors, fonts, and styles consistent throughout?</li>
+                <li><strong>Resolution:</strong> Is the exported image 300+ DPI or vector format?</li>
+                <li><strong>Professionalism:</strong> Does the diagram look polished and publication-ready?</li>
+                <li><strong>Caption:</strong> Is there an IEEE-format caption explaining the diagram?</li>
+                <li><strong>Reference:</strong> Is the diagram referenced in the methodology text ("As shown in Figure 1...")?</li>
+                <li><strong>Size:</strong> When printed or viewed at actual size, is text readable (11-12pt)?</li>
+                <li><strong>Alignment:</strong> Is the diagram centered on the page with proper spacing?</li>
+            </ul>
+        </div>
+
+        <!-- Final Encouragement -->
+        <div class="alert alert-success">
+            <strong>🎨 You're Ready to Create!</strong><br><br>
+            A well-designed methodology diagram will:<br>
+            <ul style="margin: 10px 0 0 20px;">
+                <li>Make your approach <strong>instantly understandable</strong></li>
+                <li>Demonstrate <strong>professionalism</strong> and attention to detail</li>
+                <li>Help reviewers <strong>quickly grasp</strong> your methodology</li>
+                <li>Make your work <strong>reproducible</strong> and verifiable</li>
+                <li>Elevate your entire paper's <strong>visual quality</strong></li>
+            </ul>
+        </div>
+
+    </div>
+</body>
+</html>
